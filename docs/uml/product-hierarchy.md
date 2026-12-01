@@ -1,29 +1,41 @@
-# Product hierarchy (Tutorial 4)
+# Product hierarchy (Tutorial 5)
 
 ```mermaid
 classDiagram
     class Product {
+        <<abstract>>
         - Long id
         - String name
         - double price
+        + getSummary()* String
         + getName() String
         + getPrice() double
+    }
+
+    class Discountable {
+        <<interface>>
+        + applyDiscount(double rate) void
+        + getDiscountedPrice() double
     }
 
     class DigitalProduct {
         - String downloadUrl
         - double fileSizeMB
-        + getDownloadUrl() String
+        + getSummary() String
+        + applyDiscount(double rate) void
     }
 
     class PhysicalProduct {
         - double weightKg
         - String dimensions
-        + getWeightKg() double
+        + getSummary() String
+        + applyDiscount(double rate) void
     }
 
     Product <|-- DigitalProduct
     Product <|-- PhysicalProduct
+    Discountable <|.. DigitalProduct
+    Discountable <|.. PhysicalProduct
 ```
 
-The hollow triangle sits at the parent end (Product). Neither child repeats id, name or price, because they inherit them.
+Solid arrows (`<|--`) mean extends. Dashed arrows (`<|..`) mean implements. Product is abstract, so its name and getSummary() are shown in italics. Neither subclass repeats id, name or price.
